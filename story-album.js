@@ -9,7 +9,7 @@ const kindLabels = {
 };
 
 function photosFor(story) {
-  const photos = albumPhotos[story.id] ?? [];
+  const photos = story.album ?? albumPhotos[story.id] ?? [];
   if (!story.photo) return photos;
   return [story.photo, ...photos.filter(photo => photo.src !== story.photo.src)];
 }
@@ -18,11 +18,18 @@ function photoUrl(photo) {
   return new URL('./assets/' + photo.src, import.meta.url).href;
 }
 
+function photoSrcSet(photo) {
+  if (!photo.previewSrc) return '';
+  return `${photoUrl({src: photo.previewSrc})} 720w, ${photoUrl(photo)} 1600w`;
+}
+
 function captionHtml(photo, lang) {
   const kind = kindLabels[photo.kind]?.[lang];
+  const credit = escapeHtml(photo.credit);
+  const creditLink = photo.source ? `<a href="${escapeHtml(safeUrl(photo.source))}" target="_blank" rel="noopener noreferrer">${credit}</a>` : credit;
   const license = escapeHtml(photo.license);
   return `<span class="album-caption-line">${kind ? `<span class="album-photo-kind">${escapeHtml(kind)}</span>` : ''}${escapeHtml(photo.caption[lang])}</span>
-    <span class="album-photo-credit"><a href="${escapeHtml(safeUrl(photo.source))}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.credit)}</a> ·
+    <span class="album-photo-credit">${creditLink} ·
       ${photo.licenseUrl ? `<a href="${escapeHtml(safeUrl(photo.licenseUrl))}" target="_blank" rel="noopener noreferrer">${license}</a>` : license}
       ${photo.adapted ? (lang === 'zh' ? ' · 網頁縮圖' : ' · Web resize') : ''}</span>`;
 }
@@ -36,8 +43,8 @@ export function renderStoryAlbum(story, lang, previousAlbum) {
   return `<figure class="story-cover story-album" data-story-album="${escapeHtml(story.id)}" data-slide="${slide}" aria-label="${zh ? '地點相冊' : 'Place photo album'}">
     <div class="album-stack">
       <div class="album-frame">
-        <img class="album-image" src="${escapeHtml(photoUrl(photo))}" alt="${escapeHtml((photo.alt ?? photo.caption)[lang])}" decoding="async">
-        <span class="cover-number">${escapeHtml(story.number)}</span>
+        <img class="album-image" src="${escapeHtml(photoUrl(photo))}" srcset="${escapeHtml(photoSrcSet(photo))}" sizes="(max-width: 760px) 92vw, 48vw" alt="${escapeHtml((photo.alt ?? photo.caption)[lang])}" decoding="async">
+        <span class="cover-number">${story.activity ? '★' : escapeHtml(story.number)}</span>
       </div>
     </div>
     <figcaption class="album-bar">
@@ -65,6 +72,7 @@ export function bindStoryAlbum(album, story, lang) {
     const photo = photos[index];
     album.dataset.slide = String(index);
     image.alt = (photo.alt ?? photo.caption)[lang];
+    image.srcset = photoSrcSet(photo);
     image.src = photoUrl(photo);
     caption.innerHTML = captionHtml(photo, lang);
     count.textContent = `${index + 1} / ${photos.length}`;

@@ -219,10 +219,17 @@
 @media(prefers-reduced-motion:reduce){.trevonelle .trev-reveal{opacity:1;translate:none;transition:none!important}}
 
 /* Hong Kong photographic edition: preserve natural colour, architectural crop. */
-.trevonelle .hero-image{object-position:center 66%;filter:none;opacity:1}
+.trevonelle .hero-image{object-position:center 66%;filter:none;opacity:0;transition:opacity .7s ease}
+.trevonelle .hero-image.is-current{opacity:1}
+.trevonelle .hero-image[data-photo="wah-chi-path"]{object-position:center 54%}
+.trevonelle .hero-image[data-photo="hung-shing-temple"]{object-position:center 49%}
+.trevonelle .hero-image[data-photo="ap-lei-chau-03"]{object-position:center 52%}
+.trevonelle .hero-image[data-photo="kwok-kam-kee-05"],.trevonelle .hero-image[data-photo="sing-hing-01"]{object-position:center 42%}
 .trevonelle .card-photo img,.trevonelle .trev-postcard>img{filter:none;opacity:1;object-position:center 60%}
 .trevonelle .card-body>.image-note{font-size:10px;line-height:1.6;margin:0 0 14px;color:#606b70}
-.trevonelle .hero-caption{gap:20px;line-height:1.6;flex-wrap:wrap}
+.trevonelle .hero-caption{display:flex;align-items:baseline;gap:6px 20px;line-height:1.6;flex-wrap:wrap}
+.hero-photo-credit{margin:0}
+.hero-rotation-toggle{padding:3px 0;border:0;background:none;color:var(--ink);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .trevonelle .trev-postcard figcaption{font-size:10px;line-height:1.6;letter-spacing:0}
 .story-photo-credit{font-size:.75rem;line-height:1.6;overflow-wrap:anywhere}
 .story-photo-credit a,.story-reference-list a{text-decoration:underline;text-underline-offset:.16em}
@@ -233,3 +240,44 @@
 .archive-expand[hidden]{display:none}
 
 .story-intro-copy .lead:lang(zh), .story-content .body-text:lang(zh) { line-break: strict; }
+
+/* Editorial cover for test atlas records without a cleared site photograph. */
+.urban-record-cover{display:grid;place-content:center;justify-items:center;gap:.6rem;width:100%;height:100%;min-height:10rem;background:#e4ddbd;color:#304738;text-align:center;padding:1rem;box-sizing:border-box}
+.urban-record-cover svg{display:block;width:min(8rem,60%);height:auto}
+.urban-record-cover span{font-size:.8rem;letter-spacing:.05em;overflow-wrap:anywhere}
+.urban-story-cover .urban-record-cover{min-height:clamp(15rem,34vw,28rem);border-radius:inherit}
+.trevonelle .urban-story-photo>img{height:auto}
+
+.story-marker.is-activity > span {
+  border-color: #fff8db;
+  color: #3b3016;
+  font-size: 22px;
+}
+
+.map-activity-link,
+.activity-label {
+  color: #684711;
+  font-weight: 700;
+}
+
+.map-activity-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  align-self: start;
+  text-underline-offset: .23em;
+}
+
+.map-activity-link span,
+.activity-label span {
+  color: #946314;
+}
+
+.activity-label {
+  margin: 0 0 .7rem;
+}
+
+.activity-card .photo-number {
+  background: #f6d365;
+  color: #3b3016;
+}
