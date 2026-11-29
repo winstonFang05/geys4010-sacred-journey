@@ -1,5 +1,5 @@
 import './assets/vendor/leaflet.js';
-import {createAtlas as createOverview} from './geographic-fallback.js?v=20261119-story-focus';
+import {createAtlas as createOverview} from './geographic-fallback.js?v=20261129-activity';
 
 // Load Leaflet before initialization; public OSM street tiles need no API key.
 export function createAtlas(host,stories,options={}){
@@ -29,15 +29,22 @@ export function createAtlas(host,stories,options={}){
   tiles.on('tileerror',()=>{if(++errorCount>=4)useOverview()});tiles.addTo(map);
   mappedStories.forEach(s=>{
    const focused=s===focusedStory;
+   const activityLabel=zh?'我們的活動':'Our activity';
+   const markerLabel=s.activity ? `${s[lang].title} · ${activityLabel}` : s[lang].title;
+   const size=s.activity?42:pinSize;
    L.circle([s.location.lat,s.location.lng],{radius:stories.length>3?400:preview?1800:1200,color:accent,weight:1,dashArray:'4 5',fillColor:accent,fillOpacity:.07}).addTo(map);
-   const marker=L.marker([s.location.lat,s.location.lng],{keyboard:true,zIndexOffset:focused?1000:0,title:s[lang].title,alt:s[lang].title,icon:L.divIcon({className:focused?'story-marker is-focused':'story-marker',html:`<span style="background:${focused?accent:ink};width:${pinSize}px;height:${pinSize}px">${s.number}</span>`,iconSize:[pinSize,pinSize],iconAnchor:[pinSize/2,pinSize/2]})});
+   const marker=L.marker([s.location.lat,s.location.lng],{keyboard:true,zIndexOffset:focused?1000:s.activity?500:0,title:markerLabel,alt:markerLabel,icon:L.divIcon({className:`story-marker${focused?' is-focused':''}${s.activity?' is-activity':''}`,html:`<span aria-hidden="true" style="background:${s.activity?'#f6d365':focused?accent:ink};width:${size}px;height:${size}px">${s.activity?'★':s.number}</span>`,iconSize:[size,size],iconAnchor:[size/2,size/2]})});
    const open=()=>{location.href=storyUrl(s.id)};
-   const title=document.createElement('span');title.textContent=s[lang].title;
-   marker.bindTooltip(title,{direction:'top',offset:[0,-pinSize/2],permanent:focused});
+   const title=document.createElement('span');title.textContent=markerLabel;
+   marker.bindTooltip(title,{direction:'top',offset:[0,-size/2],permanent:focused});
    marker.on('click',open);
-   marker.on('add',()=>marker.getElement()?.addEventListener('keydown',event=>{
-    if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}
-   }));
+   marker.on('add',()=>{
+    const element=marker.getElement();
+    element?.setAttribute('aria-label',markerLabel);
+    element?.addEventListener('keydown',event=>{
+     if(event.key==='Enter'||event.key===' '){event.preventDefault();open()}
+    });
+   });
    marker.addTo(map);
   });
   const showInitialView=()=>{
