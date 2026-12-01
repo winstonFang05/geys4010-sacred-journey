@@ -281,3 +281,16 @@
   background: #f6d365;
   color: #3b3016;
 }
+
+.map-activity-links {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  margin-top: .8rem;
+}
+
+#findings h3 {
+  color: var(--ink);
+  font-size: 1.2rem;
+  margin: 1.1em 0 .5em;
+}
