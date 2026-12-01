@@ -135,7 +135,7 @@ const trevHeroPhotos = [
 ];
 const trevHeroAsset = assetPath + 'heritage/';
 const trevHeroStorageKey = 'sacred-journey-production-last-cover';
-let trevHeroTimer, trevHeroPreloadTimer;
+let stopTrevHero = () => {};
 let trevHeroPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let trevHeroIndex;
 let trevHeroQueue = [];
@@ -159,8 +159,14 @@ function trevHeroImages(){
  if(trevHeroIndex===undefined){
   let lastFile;
   try{lastFile = localStorage.getItem(trevHeroStorageKey);}catch{}
+  const firstFile = document.documentElement.dataset.firstCover;
+  const firstIndex = trevHeroPhotos.findIndex(photo=>photo.file===firstFile);
   shuffleTrevHero(lastFile);
-  rememberTrevHero(trevHeroQueue.shift());
+  if(firstIndex<0) rememberTrevHero(trevHeroQueue.shift());
+  else {
+   trevHeroQueue = trevHeroQueue.filter(index=>index!==firstIndex);
+   rememberTrevHero(firstIndex);
+  }
  }
  return trevHeroPhotos.map(({file, creditLine}, i)=>{
   const active = i===trevHeroIndex;
@@ -174,69 +180,81 @@ function trevHeroImages(){
 }
 
 function setupTrevHero(){
- clearInterval(trevHeroTimer);
- clearTimeout(trevHeroPreloadTimer);
+ stopTrevHero();
  const toggle = app.querySelector('.hero-rotation-toggle');
  if(!toggle) return;
  const photos = [...app.querySelectorAll('.trev-hero .hero-image')];
  const credit = app.querySelector('.hero-photo-credit');
+ const controller = new AbortController();
+ const {signal} = controller;
  let current = photos[trevHeroIndex];
+ let timer, cycle = 0, resumeIfReady = () => {};
+ stopTrevHero = () => {
+  clearTimeout(timer);
+  controller.abort();
+ };
 
- function loadNext(){
+ async function prepareNext(){
+  clearTimeout(timer);
+  const round = ++cycle;
+  if(trevHeroPaused) return;
+
+  // Keep the first request independent of every later slide.
+  await current.decode().catch(()=>{});
+  const isCurrentCycle = ()=>round===cycle && !signal.aborted;
+  if(!isCurrentCycle()) return;
+
   if(!trevHeroQueue.length) shuffleTrevHero(current.dataset.photo);
-  const next = photos[trevHeroQueue[0]];
-  if(next.hasAttribute('src')) return;
-  const source = next.previousElementSibling;
-  source.srcset = source.dataset.srcset;
-  next.src = next.dataset.src;
- }
-
- function scheduleNext(){
-  if(trevHeroPaused || !toggle.isConnected) return;
-  clearTimeout(trevHeroPreloadTimer);
-  trevHeroPreloadTimer = setTimeout(loadNext, 2000);
- }
-
- function advance(){
-  if(document.hidden) return;
   const nextIndex = trevHeroQueue[0];
   const next = photos[nextIndex];
   if(!next.hasAttribute('src')){
-   loadNext();
-   return;
+   const source = next.previousElementSibling;
+   source.srcset = source.dataset.srcset;
+   next.src = next.dataset.src;
   }
-  if(!next.complete) return;
-  if(next.naturalWidth){
-   current.classList.remove('is-current');
-   current.setAttribute('aria-hidden','true');
-   next.classList.add('is-current');
-   next.removeAttribute('aria-hidden');
-   credit.textContent = next.alt;
-   current = next;
-   rememberTrevHero(nextIndex);
+
+  let due = false, ready;
+  function advanceIfReady(){
+   if(!isCurrentCycle() || !due || ready===undefined || document.hidden) return;
+   trevHeroQueue.shift();
+   if(ready){
+    current.classList.remove('is-current');
+    current.setAttribute('aria-hidden','true');
+    next.classList.add('is-current');
+    next.removeAttribute('aria-hidden');
+    next.dataset.visibleSince = performance.now();
+    credit.textContent = next.alt;
+    current = next;
+    rememberTrevHero(nextIndex);
+   } else {
+    current.dataset.visibleSince = performance.now();
+   }
+   void prepareNext();
   }
-  trevHeroQueue.shift();
-  loadNext();
+
+  const shownFor = current.dataset.visibleSince ? performance.now()-Number(current.dataset.visibleSince) : 0;
+  timer = setTimeout(()=>{
+   due = true;
+   advanceIfReady();
+  }, Math.max(0, 10000-shownFor));
+  resumeIfReady = advanceIfReady;
+  const decoded = await next.decode().then(()=>true,()=>false);
+  ready = decoded;
+  advanceIfReady();
  }
 
  function updateRotation(){
-  clearInterval(trevHeroTimer);
-  clearTimeout(trevHeroPreloadTimer);
   toggle.textContent = trevHeroPaused ? t('播放輪播','Play slideshow') : t('暫停輪播','Pause slideshow');
-  if(trevHeroPaused) return;
-  if(current.complete) scheduleNext();
-  else {
-   current.addEventListener('load',scheduleNext,{once:true});
-   current.addEventListener('error',scheduleNext,{once:true});
-  }
-  trevHeroTimer = setInterval(advance, 10000);
+  void prepareNext();
  }
 
  toggle.hidden = false;
- toggle.addEventListener('click', ()=>{
+ document.addEventListener('visibilitychange',()=>resumeIfReady(),{signal});
+ toggle.addEventListener('click',()=>{
   trevHeroPaused = !trevHeroPaused;
+  current.dataset.visibleSince = performance.now();
   updateRotation();
- });
+ },{signal});
  updateRotation();
 }
 
@@ -323,7 +341,17 @@ function setupTrevMotion(){
 }
 function render(scroll=true){document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.body.className=theme;const hash=location.hash;const route=hash.split('/')[0];const id=hash.split('/')[1];const sub=hash.split('/')[2];if(map){map.remove();map=null;}let content;
  if(route==='#explore'||route==='#map'){if(id&&scroll)mapView='map';content=mapPage();}else if(route==='#story')content=storyPage(id);else if(route==='#submit'||route==='#contribute')content=submitPage(id);else if(route==='#credits')content=creditsPage();else content=`<main id="main">${trevonelleHome()}</main>`;
- app.innerHTML=header()+content+footer();bind();updateCards();
+ const firstPicture=app.querySelector('.hero-start picture');
+ app.innerHTML=header()+content+footer();
+ if(firstPicture){
+  const firstPhoto=firstPicture.querySelector('img');
+  const currentPhoto=app.querySelector('.hero-image.is-current');
+  if(currentPhoto?.dataset.photo===firstPhoto.dataset.photo){
+   firstPhoto.alt=currentPhoto.alt;
+   currentPhoto.closest('picture').replaceWith(firstPicture);
+  }
+ }
+ bind();updateCards();
  const album=app.querySelector("[data-story-album]");
  if(album)bindStoryAlbum(album,stories.find(story=>story.id===id),lang);
  const fullMap=document.getElementById('full-map');

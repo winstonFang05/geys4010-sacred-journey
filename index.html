@@ -1,2 +1,60 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eeeade"><meta name="description" content="尋聖之旅：從香港的地方檔案與街坊記憶，重新認識我們生活的城市。"><title>尋聖之旅</title><link rel="stylesheet" href="./production/style.css?v=20261201-footer"><link rel="stylesheet" href="./story-album.css?v=20261119-album"></head><body><a class="skip" href="#main">跳至內容 / Skip to content</a><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><script type="module" src="./production/app.js?v=20261201-footer"></script></body></html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eeeade">
+  <meta name="description" content="尋聖之旅：從香港的地方檔案與街坊記憶，重新認識我們生活的城市。">
+  <title>尋聖之旅</title>
+  <script>
+    (() => {
+      if (location.hash && !['#top', '#main'].includes(location.hash)) return;
+      const covers = [
+        'tang-chung-ling', 'tse-hall', 'wah-chi-path', 'dragon-boat', 'cham-shan',
+        'sing-hing', 'yi-o', 'hung-shing-temple', 'sin-hing', 'seven-sisters',
+        'ap-lei-chau-03', 'tin-chun-02', 'yi-o-04', 'yuen-yuen-04', 'shrimp-sauce-01',
+        'shrimp-sauce-04', 'kwok-kam-kee-05', 'sing-hing-01', 'sam-shing-04', 'lau-hall-02',
+      ];
+      let last;
+      try { last = localStorage.getItem('sacred-journey-production-last-cover'); } catch {}
+      const choices = covers.filter(cover => cover !== last);
+      const file = choices[Math.floor(Math.random() * choices.length)];
+      document.documentElement.dataset.firstCover = file;
+
+      const preload = document.createElement('link');
+      preload.rel = 'preload';
+      preload.as = 'image';
+      preload.fetchPriority = 'high';
+      const suffix = matchMedia('(max-width: 760px)').matches ? '-mobile' : '';
+      preload.href = './production/assets/heritage/' + file + '-cover' + suffix + '.webp';
+      document.head.append(preload);
+    })();
+  </script>
+  <link rel="stylesheet" href="./production/style.css?v=20261201-cover">
+  <link rel="stylesheet" href="./story-album.css?v=20261119-album">
+</head>
+<body class="trevonelle">
+  <a class="skip" href="#main">跳至內容 / Skip to content</a>
+  <div id="app"></div>
+  <script>
+    (() => {
+      const file = document.documentElement.dataset.firstCover;
+      if (!file) return;
+      const stem = './production/assets/heritage/' + file + '-cover';
+      const hero = document.createElement('section');
+      hero.className = 'trev-hero hero-start';
+      hero.setAttribute('aria-hidden', 'true');
+      hero.innerHTML = '<picture><source media="(max-width: 760px)" srcset="' + stem + '-mobile.webp">' +
+        '<img class="hero-image is-current" data-photo="' + file + '" src="' + stem +
+        '.webp" alt="" fetchpriority="high" decoding="async"></picture>';
+      const photo = hero.querySelector('img');
+      photo.addEventListener('load', () => {
+        photo.dataset.visibleSince = performance.now();
+      }, { once: true });
+      document.getElementById('app').append(hero);
+    })();
+  </script>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./production/app.js?v=20261201-cover"></script>
+</body>
+</html>
