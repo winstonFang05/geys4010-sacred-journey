@@ -273,7 +273,6 @@ function setupTrevMotion(){
 }
 function render(scroll=true){document.documentElement.lang=lang==='zh'?'zh-Hant':'en';document.body.className=theme;const hash=location.hash;const route=hash.split('/')[0];const id=hash.split('/')[1];const sub=hash.split('/')[2];if(map){map.remove();map=null;}let content;
  if(route==='#explore'||route==='#map'){if(id&&scroll)mapView='map';content=mapPage();}else if(route==='#story')content=storyPage(id);else if(route==='#submit')content=submitPage(id);else if(route==='#credits')content=creditsPage();else content=`<main id="main">${trevonelleHome()}</main>`;
- document.title=`${route==='#story'&&stories.some(s=>s.id===id)?fmt(stories.find(s=>s.id===id)).title+' · ':''}${t('尋聖之旅','Sacred Journey')} · Trevonelle`;
  app.innerHTML=header()+content+footer();bind();updateCards();
  const album=app.querySelector("[data-story-album]");
  if(album)bindStoryAlbum(album,stories.find(story=>story.id===id),lang);
