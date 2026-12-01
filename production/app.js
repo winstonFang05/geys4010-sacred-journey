@@ -2,13 +2,14 @@ import {renderStoryAlbum, bindStoryAlbum} from '../story-album.js?v=20261129-act
 import {albumPhotos} from '../story-album-photos.js?v=20261119-album';
 import {stories as sampleStories, copy} from './data.js?v=20261201-warm';
 import {fieldStories} from '../new-territories-stories.js?v=20261201-warm';
-import {config} from './config.js';
+import {config} from './config.js?v=20261201-traffic';
 import {urbanStories} from './urban-stories.js?v=20261201-warm';
 import {tsingShanActivity} from './tsing-shan-activity.js?v=20261129-activity';
 import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261201';
 
 const app = document.getElementById('app');
 const theme = 'trevonelle';
+const traffic = createTrafficTracker(config.trafficEndpoint);
 const sitePath = new URL('../', import.meta.url).pathname;
 const assetPath = new URL('./assets/', import.meta.url).pathname;
 const ourActivities = [tsingShanActivity, lauFauShanFieldwork];
@@ -298,7 +299,92 @@ function setupTrevHero(){
  void warmHomepage();
 }
 
-function trevonelleHome(){return `<section class="trev-hero">${trevHeroImages()}<div class="hero-shade"></div><div class="trev-hero-copy"><p class="eyebrow glass-label">HONG KONG · STORIES WORTH FINDING</p><h1>${t('尋一段故事<br>走近一座城','GO BEYOND<br>THE FAMILIAR.')}</h1><p>${t('慢下來，看見街角的信仰、村落的記憶，<br class="desktop">以及讓地方成為地方的人。','Local stories, everyday places, and the people who give a city its character.')}</p><div class="hero-buttons">${button(link('#explore'),t('探索故事地圖','Explore the map'))}${button(link('#stories'),t('沿着地方讀故事','Read the stories'),'light')}</div></div></section><div class="hero-caption"><p class="hero-photo-credit">${trevHeroPhotos[trevHeroIndex].creditLine()}</p><button class="hero-rotation-toggle" type="button" hidden></button></div>${archive()}${about()}`;}
+function createTrafficTracker(endpoint) {
+  if (!endpoint) return null;
+
+  let counts;
+  let unavailable = false;
+  let onMap = false;
+  let started = false;
+  let earlyMapOpens = 0;
+  let queue = Promise.resolve();
+  let language = 'zh';
+
+  function display() {
+    const panel = document.querySelector('[data-traffic]');
+    if (!panel) return;
+
+    const formatter = new Intl.NumberFormat(language === 'zh' ? 'zh-HK' : 'en');
+    for (const node of panel.querySelectorAll('[data-count]')) {
+      const count = counts?.[node.dataset.count];
+      node.textContent = Number.isSafeInteger(count) ? formatter.format(count) : '—';
+    }
+    panel.querySelector('[data-traffic-unavailable]').hidden = !unavailable;
+  }
+
+  function send(event) {
+    queue = queue.then(async () => {
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          body: event,
+          credentials: 'omit',
+          keepalive: true,
+          signal: AbortSignal.timeout(4000),
+        });
+        if (!response.ok) throw Error('Traffic request failed');
+        counts = await response.json();
+        unavailable = false;
+      } catch {
+        unavailable = true;
+      }
+      display();
+    });
+  }
+
+  function start() {
+    started = true;
+    send(earlyMapOpens ? 'view-map' : 'view');
+    for (let i = 1; i < earlyMapOpens; i++) send('map');
+  }
+
+  function schedule() {
+    if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout: 1200});
+    else setTimeout(start, 0);
+  }
+
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, {once: true});
+
+  return {
+    route(isMap, lang) {
+      language = lang;
+      if (isMap && !onMap) {
+        if (started) send('map');
+        else earlyMapOpens++;
+      }
+      onMap = isMap;
+      display();
+    },
+  };
+}
+
+function trafficPanel(){
+ if(!traffic)return '';
+ return `<section class="site-traffic section" data-traffic aria-labelledby="traffic-title">
+  <div>
+   <h2 id="traffic-title">${t('網站瀏覽紀錄','Website activity')}</h2>
+   <p>${t('每次開啟或重新載入網站計一次；開啟地圖另計。','Opening or reloading the site counts as one view. Map opens are counted separately.')}</p>
+   <p data-traffic-unavailable hidden>${t('暫未能讀取最新數據。','Current counts are unavailable.')}</p>
+  </div>
+  <dl class="traffic-counts" aria-live="polite">
+   <div><dt>${t('累計瀏覽次數','Total views')}</dt><dd data-count="views">—</dd></div>
+   <div><dt>${t('地圖開啟次數','Map opens')}</dt><dd data-count="map_opens">—</dd></div>
+  </dl>
+ </section>`;
+}
+
+function trevonelleHome(){return `<section class="trev-hero">${trevHeroImages()}<div class="hero-shade"></div><div class="trev-hero-copy"><p class="eyebrow glass-label">HONG KONG · STORIES WORTH FINDING</p><h1>${t('尋一段故事<br>走近一座城','GO BEYOND<br>THE FAMILIAR.')}</h1><p>${t('慢下來，看見街角的信仰、村落的記憶，<br class="desktop">以及讓地方成為地方的人。','Local stories, everyday places, and the people who give a city its character.')}</p><div class="hero-buttons">${button(link('#explore'),t('探索故事地圖','Explore the map'))}${button(link('#stories'),t('沿着地方讀故事','Read the stories'),'light')}</div></div></section><div class="hero-caption"><p class="hero-photo-credit">${trevHeroPhotos[trevHeroIndex].creditLine()}</p><button class="hero-rotation-toggle" type="button" hidden></button></div>${archive()}${about()}${trafficPanel()}`;}
 
 function mapPage(){return `<main id="main" class="explore-page"><section class="explore-heading"><div><p class="eyebrow">THE COMMUNITY ATLAS</p><h1>${t('沿着地圖尋故事','Find a story on the map.')}</h1></div>${activityMapLinks()}</section><div class="mobile-map-toggle" role="group" aria-label="${t('探索方式','Explore view')}"><button data-mapview="map" aria-pressed="${mapView==='map'}">${t('地圖','Map')}</button><button data-mapview="list" aria-pressed="${mapView==='list'}">${t('列表','List')}</button></div><div class="explore-layout ${mapView==='list'?'list-view':''}"><aside class="map-sidebar"><div class="sidebar-top"><p>${t('故事檔案','Story archive')} <span>${String(stories.length).padStart(2,'0')}</span></p></div><div class="map-story-list" role="region" aria-label="${t('地點列表','List of places')}" tabindex="0">${stories.map(s=>`<a class="map-list-item" href="${link('#story/'+s.id)}"><span class="map-list-no${s.activity?' map-list-star':''}"${s.activity?` aria-label="${t('我們的活動','Our activity')}"`:''}>${s.activity?'★':s.number}</span><div><small>${fmt(s).area}</small><h3>${fmt(s).title}</h3><p>${copy[lang][s.category]}</p></div><span>↗</span></a>`).join('')}</div></aside><div class="map-stage"><div id="full-map" class="leaflet-canvas" aria-label="${t('香港互動故事地圖','Interactive Hong Kong story map')}"></div><div class="map-toolbar"><span>${t('香港 / 故事地圖','HONG KONG / STORY MAP')}</span><button data-action="fit-map" aria-label="${t('顯示所有點位','Show all places')}">⌖ ${t('全部點位','All places')}</button></div><div class="map-legend"><span class="area-marker"></span>${t('大致區域','Approximate area')}<small>${t('點選標記閱讀故事','Select a marker to read')}</small></div></div></div><a class="back-link" href="${link('#stories')}">← ${t('返回故事檔案','Back to the archive')}</a></main>`;}
 function loadAtlas(){
@@ -399,6 +485,7 @@ function render(scroll=true){document.documentElement.lang=lang==='zh'?'zh-Hant'
  if(scroll){if(sub)document.getElementById(sub)?.scrollIntoView({block:'start'});else if(['#stories','#about'].includes(hash))document.querySelector(hash)?.scrollIntoView({block:'start'});else window.scrollTo(0,0);}
  setupTrevHero();
  setupTrevMotion();
+ traffic?.route(Boolean(fullMap),lang);
  if(!seenViews.has(hash)){seenViews.add(hash);event('page-view',hash||'home');}
 }
 window.addEventListener('hashchange',e=>{const old=new URL(e.oldURL).hash;const now=location.hash;if(old.startsWith('#story/')&&now.startsWith(old.split('/').slice(0,2).join('/')+'/')){document.getElementById(now.split('/')[2])?.scrollIntoView();return;}if(!old.startsWith('#story/')){previousRoute=old;savedScroll=window.scrollY;}const returning=old.startsWith('#story/')&&(now==='#stories'||now==='#explore');render();if(returning&&previousRoute===now)requestAnimationFrame(()=>window.scrollTo(0,savedScroll));});
