@@ -29,6 +29,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/koon-chun.webp",
+      "thumbnailSrc": "story-thumbnails/koon-chun.webp",
       "kind": "context",
       "alt": {
         "zh": "冠珍出品的梅醬，產品背景照片。",
@@ -99,6 +100,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/yi-o.webp",
+      "thumbnailSrc": "story-thumbnails/yi-o.webp",
       "kind": "area",
       "alt": {
         "zh": "二澳平原的農地。",
@@ -162,6 +164,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/seven-sisters.webp",
+      "thumbnailSrc": "story-thumbnails/seven-sisters.webp",
       "kind": "site",
       "alt": {
         "zh": "坪洲仙姊廟外觀。",
@@ -217,6 +220,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/cham-shan.webp",
+      "thumbnailSrc": "story-thumbnails/cham-shan.webp",
       "kind": "site",
       "alt": {
         "zh": "清水灣湛山寺院內的殿堂及庭院。",
@@ -280,6 +284,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/yuen-yuen.webp",
+      "thumbnailSrc": "story-thumbnails/yuen-yuen.webp",
       "kind": "site",
       "alt": {
         "zh": "圓玄學院供奉儒、釋、道的建築外觀。",
@@ -335,6 +340,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/fung-ying.webp",
+      "thumbnailSrc": "story-thumbnails/fung-ying.webp",
       "kind": "site",
       "alt": {
         "zh": "粉嶺蓬瀛仙館入口牌樓。",
@@ -390,6 +396,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/shrimp-sauce.webp",
+      "thumbnailSrc": "story-thumbnails/shrimp-sauce.webp",
       "kind": "context",
       "alt": {
         "zh": "大澳蝦醬製作背景照片，廠戶未經核實。",
@@ -453,6 +460,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/kwok-kam-kee.webp",
+      "thumbnailSrc": "story-thumbnails/kwok-kam-kee.webp",
       "kind": "context",
       "alt": {
         "zh": "長洲太平清醮的平安包，製作者未經核實。",
@@ -516,6 +524,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/sing-hing.webp",
+      "thumbnailSrc": "story-thumbnails/sing-hing.webp",
       "kind": "area",
       "alt": {
         "zh": "坪洲永東街街景，供茶室所在島嶼的生活背景參考。",
@@ -579,6 +588,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/sam-shing.webp",
+      "thumbnailSrc": "story-thumbnails/sam-shing.webp",
       "kind": "site",
       "alt": {
         "zh": "三聖墟舊岸線界石上的碑文。",
@@ -642,6 +652,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/dragon-boat.webp",
+      "thumbnailSrc": "story-thumbnails/dragon-boat.webp",
       "kind": "area",
       "alt": {
         "zh": "2017 年城門河龍舟競賽，訓練中心故事的活動背景。",
@@ -712,6 +723,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/beacon-hill.webp",
+      "thumbnailSrc": "story-thumbnails/beacon-hill.webp",
       "kind": "archive",
       "alt": {
         "zh": "1911 年刊出的舊畢架山隧道洞口影像，圖源未標註哪一端。",
@@ -775,6 +787,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/hau-wong.webp",
+      "thumbnailSrc": "story-thumbnails/hau-wong.webp",
       "kind": "site",
       "alt": {
         "zh": "沙田積存圍侯王宮外觀。",
@@ -830,6 +843,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/shun-fung.webp",
+      "thumbnailSrc": "story-thumbnails/shun-fung.webp",
       "kind": "site",
       "alt": {
         "zh": "屯門順風圍社壇外觀。",
@@ -885,6 +899,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/ng-kwai.webp",
+      "thumbnailSrc": "story-thumbnails/ng-kwai.webp",
       "kind": "site",
       "alt": {
         "zh": "屏山坑頭村五桂堂外觀。",
@@ -940,6 +955,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/hang-tau-55.webp",
+      "thumbnailSrc": "story-thumbnails/hang-tau-55.webp",
       "kind": "area",
       "alt": {
         "zh": "屏山一帶航拍，供村落背景參考。",
@@ -999,6 +1015,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/sin-hing.webp",
+      "thumbnailSrc": "story-thumbnails/sin-hing.webp",
       "kind": "site",
       "alt": {
         "zh": "大埔泰亨善慶書室外觀。",
@@ -1054,6 +1071,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/mak-hall.webp",
+      "thumbnailSrc": "story-thumbnails/mak-hall.webp",
       "kind": "site",
       "alt": {
         "zh": "大埔泮涌麥氏祠堂側面及巷道。",
@@ -1117,6 +1135,7 @@ export const fieldStories = [
     ],
     "photo": {
       "src": "new-territories/lau-hall.webp",
+      "thumbnailSrc": "story-thumbnails/lau-hall.webp",
       "kind": "area",
       "alt": {
         "zh": "2009 年從後山拍攝的蓮麻坑村全景。",
@@ -1172,6 +1191,7 @@ export const fieldStories = [
     "relatedSources": [],
     "photo": {
       "src": "new-territories/tse-hall.webp",
+      "thumbnailSrc": "story-thumbnails/tse-hall.webp",
       "kind": "area",
       "alt": {
         "zh": "西貢市鎮及沿岸山村航拍，供區域背景參考。",

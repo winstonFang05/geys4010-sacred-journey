@@ -44,6 +44,7 @@ export const originalStories = [
     ],
     "photo": {
       "src": "original-stories/ping-yeung-school.webp",
+      "thumbnailSrc": "story-thumbnails/tin-chun.webp",
       "credit": "Chong Fat",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
@@ -105,6 +106,7 @@ export const originalStories = [
     ],
     "photo": {
       "src": "original-stories/wah-chi-path.webp",
+      "thumbnailSrc": "story-thumbnails/ngau-chi-wan.webp",
       "credit": "AromaticWaffle",
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
@@ -173,6 +175,7 @@ export const originalStories = [
     ],
     "photo": {
       "src": "original-stories/hung-shing-temple.webp",
+      "thumbnailSrc": "story-thumbnails/ap-lei-chau.webp",
       "credit": "Keka410",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",

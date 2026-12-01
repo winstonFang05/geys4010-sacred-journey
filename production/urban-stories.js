@@ -7,6 +7,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/chun-yeung-tram-market.webp",
+      "thumbnailSrc": "story-thumbnails/chun-yeung-tram-market.webp",
       "kind": "site",
       "caption": {
         "zh": "2016 年，電車穿過北角春秧街街市。",
@@ -77,6 +78,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/biu-kee-mahjong.webp",
+      "thumbnailSrc": "story-thumbnails/biu-kee-mahjong.webp",
       "kind": "context",
       "caption": {
         "zh": "香港麻雀牌及配件。工藝參考，圖中麻雀牌的製作者未經核實。",
@@ -147,6 +149,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/cheung-shing-fans.webp",
+      "thumbnailSrc": "story-thumbnails/cheung-shing-fans.webp",
       "kind": "site",
       "caption": {
         "zh": "2022 年，祥盛檀香扇莊位於上海街 185 號的店面。",
@@ -217,6 +220,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/pang-jai-fabric-market.webp",
+      "thumbnailSrc": "story-thumbnails/pang-jai-fabric-market.webp",
       "kind": "site",
       "caption": {
         "zh": "2025 年的通州街臨時街市外觀，棚仔布商遷入的市場。",
@@ -287,6 +291,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/ming-sang-steamers.webp",
+      "thumbnailSrc": "story-thumbnails/ming-sang-steamers.webp",
       "kind": "context",
       "caption": {
         "zh": "香港街頭擺放的傳統竹蒸籠。工藝參考，製作者未經核實。",
@@ -357,6 +362,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/pui-kee-shipyard.webp",
+      "thumbnailSrc": "story-thumbnails/pui-kee-shipyard.webp",
       "kind": "historic",
       "caption": {
         "zh": "2012 年的譚公廟道船廠，畫面包括培記船廠。",
@@ -427,6 +433,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/wan-chai-orange-house.webp",
+      "thumbnailSrc": "story-thumbnails/wan-chai-orange-house.webp",
       "kind": "site",
       "caption": {
         "zh": "2021 年，灣仔景星街 8 號的橙屋。",
@@ -497,6 +504,7 @@ export const urbanStories = [
     "urbanRecord": true,
     "photo": {
       "src": "urban-stories/kwok-kee-woodcarving.webp",
+      "thumbnailSrc": "story-thumbnails/kwok-kee-woodcarving.webp",
       "kind": "context",
       "caption": {
         "zh": "上海街另一家木雕店的金漆木雕，作同業工藝參考。",
