@@ -249,3 +249,10 @@
 
 .trev-hero.hero-start{margin-top:140px}
 @media(max-width:760px){.trev-hero.hero-start{margin-top:120px}}
+
+.site-traffic{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 36px;padding-top:28px;padding-bottom:28px;border-top:1px solid var(--line)}
+.site-traffic h2{font-size:20px;margin:0 0 7px}
+.site-traffic p{font-size:12px;color:var(--muted);margin:0}
+.traffic-counts{display:flex;gap:clamp(20px,4vw,52px);margin:0}
+.traffic-counts dt{font-size:12px;color:var(--muted)}
+.traffic-counts dd{font-size:clamp(27px,3vw,39px);line-height:1.15;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0 0}
