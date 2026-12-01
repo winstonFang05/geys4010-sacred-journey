@@ -1,9 +1,9 @@
 import {renderStoryAlbum, bindStoryAlbum} from '../story-album.js?v=20261129-activity';
 import {albumPhotos} from '../story-album-photos.js?v=20261119-album';
-import {stories as sampleStories, copy} from './data.js?v=20261119-copyedit';
-import {fieldStories} from '../new-territories-stories.js?v=20261119-copyedit';
+import {stories as sampleStories, copy} from './data.js?v=20261201-warm';
+import {fieldStories} from '../new-territories-stories.js?v=20261201-warm';
 import {config} from './config.js';
-import {urbanStories} from './urban-stories.js?v=20261129-production';
+import {urbanStories} from './urban-stories.js?v=20261201-warm';
 import {tsingShanActivity} from './tsing-shan-activity.js?v=20261129-activity';
 import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261201';
 
@@ -44,8 +44,8 @@ const heritageImages = {
  'ngau-chi-wan': 'wah-chi-path.jpg',
  'ap-lei-chau': 'hung-shing-temple.jpg',
 };
-const img = s => s.photo
-  ? new URL('../assets/' + (s.photo.previewSrc ?? s.photo.src), import.meta.url).href
+const img = (s, thumbnail=false) => s.photo
+  ? new URL('../assets/' + (((thumbnail ? s.photo.thumbnailSrc : undefined) ?? s.photo.previewSrc ?? s.photo.src)), import.meta.url).href
   : assetPath + 'heritage/' + heritageImages[s.id];
 const heritageNote=(s, withContext=true)=>s?.id==='ngau-chi-wan'?t('牛池灣村 · 華地徑，2026 · AromaticWaffle / CC BY 4.0','Wah Chi Path, Ngau Chi Wan Village, 2026 · AromaticWaffle / CC BY 4.0'):s?.id==='ap-lei-chau'?t('鴨脷洲洪聖古廟，2010 · Keka410 / CC BY-SA 3.0'+(withContext?' · 地區配圖，非舊碼頭':''),'Hung Shing Temple, Ap Lei Chau, 2010 · Keka410 / CC BY-SA 3.0'+(withContext?' · Area context, not the old pier':'')):t('龍躍頭松嶺鄧公祠，2017 · ystsoi / CC BY 2.0'+(s?' · 文物主題配圖，非天真幼稚園舊址':''),'Tang Chung Ling Ancestral Hall, Lung Yeuk Tau, 2017 · ystsoi / CC BY 2.0'+(s?' · Heritage context, not Tin Chun Kindergarten':''));
 const figureNote = s => heritageNote(s);
@@ -85,7 +85,7 @@ function footer(){
 }
 function sectionHead(eyebrow,title,body='',action=''){return `<div class="section-head"><div><p class="eyebrow">${eyebrow}</p><h2>${title}</h2></div><div>${body?`<p>${body}</p>`:''}${action}</div></div>`;}
 function rating(s){const r=persisted.ratings[s.id];return r?`<span class="rating">★ ${r.stars.toFixed(1)} <small>${t('你的評分','Your rating')}</small></span>`:`<span class="rating unrated">☆ <small>${t('尚未評分','Not yet rated')}</small></span>`;}
-function card(s,i,feature=false){const c=fmt(s);return `<article class="story-card ${feature?'featured':''}${s.activity?' activity-card':''}"><a class="card-photo" href="${link('#story/'+s.id)}" aria-label="${esc(c.title)}">${s.urbanRecord && !s.photo ? urbanCover(s) : `<img src="${img(s)}" alt="${esc(imageAlt(s))}" loading="lazy" fetchpriority="low" decoding="async">`}<span class="photo-number">${s.activity?'★':s.number}</span><span class="photo-arrow">↗</span></a><div class="card-body">${theme==='trevonelle'&&!s.photo&&!s.urbanRecord?note(s):''}<div class="card-meta"><span>${esc(copy[lang][s.category])}</span><span>${esc(c.area)}${theme==='trevonelle'&&s.photo&&s.photo.kind!=='site'?' · '+t('背景或歷史圖','Context or archive photo'):''}</span></div><h3><a href="${link('#story/'+s.id)}">${esc(c.title)}</a></h3><p>${esc(c.summary)}</p><div class="card-bottom">${rating(s)}<a href="${link('#story/'+s.id)}">${t('閱讀故事','Read story')} ↗</a></div></div></article>`;}
+function card(s,i,feature=false){const c=fmt(s);return `<article class="story-card ${feature?'featured':''}${s.activity?' activity-card':''}"><a class="card-photo" href="${link('#story/'+s.id)}" aria-label="${esc(c.title)}">${s.urbanRecord && !s.photo ? urbanCover(s) : `<img src="${img(s,true)}" alt="${esc(imageAlt(s))}" loading="lazy" fetchpriority="low" decoding="async">`}<span class="photo-number">${s.activity?'★':s.number}</span><span class="photo-arrow">↗</span></a><div class="card-body">${theme==='trevonelle'&&!s.photo&&!s.urbanRecord?note(s):''}<div class="card-meta"><span>${esc(copy[lang][s.category])}</span><span>${esc(c.area)}${theme==='trevonelle'&&s.photo&&s.photo.kind!=='site'?' · '+t('背景或歷史圖','Context or archive photo'):''}</span></div><h3><a href="${link('#story/'+s.id)}">${esc(c.title)}</a></h3><p>${esc(c.summary)}</p><div class="card-bottom">${rating(s)}<a href="${link('#story/'+s.id)}">${t('閱讀故事','Read story')} ↗</a></div></div></article>`;}
 function filtered(){const q=search.normalize('NFKC').trim().toLowerCase();return stories.filter(s=>(category==='all'||s.category===category)&&(!q||[s.zh.title,s.en.title,s.zh.area,s.en.area,copy.zh[s.category],copy.en[s.category],s[lang].summary,...(s.searchTerms ?? [])].join(' ').normalize('NFKC').toLowerCase().includes(q))).sort((a,b)=>(persisted.ratings[b.id]?.stars||0)-(persisted.ratings[a.id]?.stars||0)||a.id.localeCompare(b.id));}
 function archive(){return `<section class="archive section" id="stories">${sectionHead('THE LOCAL RECORD / 01',t('沿着地方讀故事','Stories rooted in place.'),t('從一份檔案、一段街坊回憶開始，重新看見日常的地方。','Begin with a record, a recollection, a different way of seeing.'),`<a class="under-link" href="${link('#explore')}">${t('在地圖找故事','Find stories on the map')} ↗</a>`)}<div class="archive-tools"><div class="filter-chips" role="group" aria-label="${t('故事分類','Story categories')}">${categories.map(c=>`<button class="chip ${category===c?'active':''}" data-category="${c}" aria-pressed="${category===c}">${copy[lang][c]}</button>`).join('')}</div><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">${copy[lang].search}</span><input id="search" type="search" placeholder="${copy[lang].placeholder}" value="${esc(search)}"></label></div><div class="result-line"><span id="results-count" aria-live="polite"></span></div><div id="story-grid" class="story-grid"></div>${theme==='trevonelle'?'<button id="archive-expand" class="btn outline archive-expand" data-action="expand-archive" aria-controls="story-grid" aria-expanded="false" hidden></button>':`<p class="image-note">${figureNote()}</p>`}</section>`;}
 function updateCards() {
@@ -188,11 +188,53 @@ function setupTrevHero(){
  const controller = new AbortController();
  const {signal} = controller;
  let current = photos[trevHeroIndex];
- let timer, cycle = 0, resumeIfReady = () => {};
+ let timer, cycle = 0, warmupStarted = false, resumeIfReady = () => {};
  stopTrevHero = () => {
   clearTimeout(timer);
   controller.abort();
  };
+
+ function preparePhoto(photo){
+  if(!photo.hasAttribute('src')){
+   const source = photo.previousElementSibling;
+   source.srcset = source.dataset.srcset;
+   photo.src = photo.dataset.src;
+  }
+  return photo.decode().then(()=>true,()=>false);
+ }
+
+ function canWarmHomepage(){
+  const connection = navigator.connection;
+  return !signal.aborted && !document.hidden && !connection?.saveData
+   && !['slow-2g','2g'].includes(connection?.effectiveType);
+ }
+
+ async function warmHomepage(){
+  if(warmupStarted || !canWarmHomepage()) return;
+  warmupStarted = true;
+  await current.decode().catch(()=>{});
+  if(!canWarmHomepage()){
+   warmupStarted = false;
+   return;
+  }
+
+  // Warm the site's map assets without creating a tile layer.
+  void loadAtlas().catch(()=>{});
+  const limited = navigator.connection?.effectiveType === '3g';
+  const upcoming = trevHeroQueue.slice(0, limited ? 2 : 4);
+  for(const index of upcoming){
+   if(trevHeroPaused || !canWarmHomepage()) break;
+   await preparePhoto(photos[index]);
+  }
+  const thumbnails = [...app.querySelectorAll('#story-grid .card-photo img')].slice(0, limited ? 1 : 3);
+  for(const image of thumbnails){
+   if(!canWarmHomepage() || !image.isConnected) break;
+   image.loading = 'eager';
+   await image.decode().catch(()=>{});
+  }
+  if(!document.hidden || signal.aborted) return;
+  warmupStarted = false;
+ }
 
  async function prepareNext(){
   clearTimeout(timer);
@@ -207,11 +249,6 @@ function setupTrevHero(){
   if(!trevHeroQueue.length) shuffleTrevHero(current.dataset.photo);
   const nextIndex = trevHeroQueue[0];
   const next = photos[nextIndex];
-  if(!next.hasAttribute('src')){
-   const source = next.previousElementSibling;
-   source.srcset = source.dataset.srcset;
-   next.src = next.dataset.src;
-  }
 
   let due = false, ready;
   function advanceIfReady(){
@@ -238,8 +275,7 @@ function setupTrevHero(){
    advanceIfReady();
   }, Math.max(0, 10000-shownFor));
   resumeIfReady = advanceIfReady;
-  const decoded = await next.decode().then(()=>true,()=>false);
-  ready = decoded;
+  ready = await preparePhoto(next);
   advanceIfReady();
  }
 
@@ -249,13 +285,17 @@ function setupTrevHero(){
  }
 
  toggle.hidden = false;
- document.addEventListener('visibilitychange',()=>resumeIfReady(),{signal});
+ document.addEventListener('visibilitychange',()=>{
+  resumeIfReady();
+  void warmHomepage();
+ },{signal});
  toggle.addEventListener('click',()=>{
   trevHeroPaused = !trevHeroPaused;
   current.dataset.visibleSince = performance.now();
   updateRotation();
  },{signal});
  updateRotation();
+ void warmHomepage();
 }
 
 function trevonelleHome(){return `<section class="trev-hero">${trevHeroImages()}<div class="hero-shade"></div><div class="trev-hero-copy"><p class="eyebrow glass-label">HONG KONG · STORIES WORTH FINDING</p><h1>${t('尋一段故事<br>走近一座城','GO BEYOND<br>THE FAMILIAR.')}</h1><p>${t('慢下來，看見街角的信仰、村落的記憶，<br class="desktop">以及讓地方成為地方的人。','Local stories, everyday places, and the people who give a city its character.')}</p><div class="hero-buttons">${button(link('#explore'),t('探索故事地圖','Explore the map'))}${button(link('#stories'),t('沿着地方讀故事','Read the stories'),'light')}</div></div></section><div class="hero-caption"><p class="hero-photo-credit">${trevHeroPhotos[trevHeroIndex].creditLine()}</p><button class="hero-rotation-toggle" type="button" hidden></button></div>${archive()}${about()}`;}
@@ -271,7 +311,7 @@ function loadAtlas(){
   sheet.onerror=reject;
  });
  document.head.append(sheet);
- atlasLoader=Promise.all([import('./atlas.js?v=20261201-speed'),css])
+ atlasLoader=Promise.all([import('./atlas.js?v=20261201-warm'),css])
   .then(([atlas])=>atlas.createAtlas)
   .catch(()=>{
    sheet.remove();
