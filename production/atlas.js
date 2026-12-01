@@ -55,7 +55,7 @@ export function createAtlas(host,stories,options={}){
   };
   showInitialView();frame=requestAnimationFrame(showInitialView);
   observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(()=>{if(!removed)map?.invalidateSize({pan:false})}):null;observer?.observe(host);
-  timer=setTimeout(useOverview,15000);
+  timer=setTimeout(useOverview,4000);
  }catch(error){useOverview();}
  return {
   fitBounds:fit,
