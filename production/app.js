@@ -273,7 +273,7 @@ function setupTrevHero(){
   timer = setTimeout(()=>{
    due = true;
    advanceIfReady();
-  }, Math.max(0, 10000-shownFor));
+  }, Math.max(0, 5000-shownFor));
   resumeIfReady = advanceIfReady;
   ready = await preparePhoto(next);
   advanceIfReady();
