@@ -10,9 +10,9 @@ const config = {
 const siteOrigin = 'https://winstonfang05.github.io/geys4010-sacred-journey';
 
 test('the form opens in general mode or with the selected story prefilled', () => {
-  assert.equal(contributionFormLink(config), config.contributionFormUrl);
+  assert.equal(new URL(contributionFormLink(config)).searchParams.get('entry.123'), '新增地點');
   const prefilled = new URL(contributionFormLink(config, story));
-  assert.equal(prefilled.searchParams.get('entry.123'), '补充现有地点资料');
+  assert.equal(prefilled.searchParams.get('entry.123'), '補充資料');
   assert.equal(prefilled.searchParams.get('entry.456'), story.zh.title);
 });
 
@@ -34,3 +34,4 @@ test('a local draft keeps its story reference only for a matching addition', () 
   assert.equal(makeLeadDraft({ ...fields, type: 'new' }, story, 'zh', siteOrigin).storyId, undefined);
   assert.equal(makeLeadDraft({ ...fields, place: '另一處地點' }, story, 'zh', siteOrigin).storyId, undefined);
 });
+
