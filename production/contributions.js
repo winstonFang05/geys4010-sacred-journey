@@ -9,12 +9,10 @@ export function contributionFormLink(config, story) {
   if (url.hostname === 'forms.gle' && /^\/[\w-]+\/?$/.test(url.pathname)) return url.href;
   if (url.hostname !== 'docs.google.com' || !/^\/forms\/d\/(?:e\/)?[\w-]+\/viewform\/?$/.test(url.pathname)) return '';
 
-  if (story) {
-    const { type, existingPlace } = contributionFormFields;
-    if (fieldKey.test(type)) url.searchParams.set(type, '补充现有地点资料');
-    if (fieldKey.test(existingPlace)) url.searchParams.set(existingPlace, story.zh.title);
-    if (fieldKey.test(type) || fieldKey.test(existingPlace)) url.searchParams.set('usp', 'pp_url');
-  }
+  const { type, existingPlace } = contributionFormFields;
+  if (fieldKey.test(type)) url.searchParams.set(type, story ? '補充資料' : '新增地點');
+  if (story && fieldKey.test(existingPlace)) url.searchParams.set(existingPlace, story.zh.title);
+  if (url.searchParams.has(type) || url.searchParams.has(existingPlace)) url.searchParams.set('usp', 'pp_url');
   return url.href;
 }
 
@@ -31,3 +29,4 @@ export function makeLeadDraft(fields, story, language, siteOrigin) {
     createdAt: new Date().toISOString(),
   };
 }
+
