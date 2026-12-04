@@ -1,4 +1,4 @@
-import { originalStories } from '../original-stories.js?v=20261201-warm';
+import { originalStories } from '../original-stories.js?v=20261204-meetup-sources';
 export const stories = originalStories;
 
 export const copy = {

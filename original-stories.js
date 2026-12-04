@@ -102,6 +102,13 @@ export const originalStories = [
           "zh": "牛池灣村文物影響評估報告 · 村落沿革與地點記錄",
           "en": "Ngau Chi Wan Village heritage impact assessment · history and site records"
         }
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/254199950/",
+        "title": {
+          "zh": "Meetup · 東九龍步行導覽：牛池灣村（2018-09-29）",
+          "en": "Meetup · East Kowloon walk: Ngau Chi Wan Village (2018-09-29)"
+        }
       }
     ],
     "photo": {
