@@ -6,7 +6,7 @@ import {config} from './config.js?v=20261203-google-form';
 import {contributionFormLink, makeLeadDraft} from './contributions.js?v=20261203-google-form';
 import {urbanStories} from './urban-stories.js?v=20261201-warm';
 import {tsingShanActivity} from './tsing-shan-activity.js?v=20261129-activity';
-import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261201';
+import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261204-album';
 
 const app = document.getElementById('app');
 const theme = 'trevonelle';
