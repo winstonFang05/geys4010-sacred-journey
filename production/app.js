@@ -1,7 +1,7 @@
 import {renderStoryAlbum, bindStoryAlbum} from '../story-album.js?v=20261129-activity';
 import {albumPhotos} from '../story-album-photos.js?v=20261119-album';
-import {stories as sampleStories, copy} from './data.js?v=20261201-warm';
-import {fieldStories} from '../new-territories-stories.js?v=20261201-warm';
+import {stories as sampleStories, copy} from './data.js?v=20261204-meetup-sources';
+import {fieldStories} from '../new-territories-stories.js?v=20261204-meetup-sources';
 import {config} from './config.js?v=20261203-google-form';
 import {contributionFormLink, makeLeadDraft} from './contributions.js?v=20261203-google-form';
 import {urbanStories} from './urban-stories.js?v=20261201-warm';

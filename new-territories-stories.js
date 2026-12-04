@@ -25,6 +25,20 @@ export const fieldStories = [
           "en": "Hong Kong Brand Development Council · Koon Chun manufacturing history"
         },
         "url": "https://www.hkbrand.org/tc/event/1/page/3/brand/626"
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/306359182/",
+        "title": {
+          "zh": "Meetup · 冠珍醬園導覽（2025-03-01）",
+          "en": "Meetup · Koon Chun Sauce Factory tour (2025-03-01)"
+        }
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/306359222/",
+        "title": {
+          "zh": "Meetup · 再訪冠珍醬園（2025-06-07）",
+          "en": "Meetup · Return visit to Koon Chun Sauce Factory (2025-06-07)"
+        }
       }
     ],
     "photo": {
@@ -96,6 +110,13 @@ export const fieldStories = [
           "en": "Hong Kong Culture 18 Districts · Tai O and Yi O"
         },
         "url": "https://had18.huluhk.org/article-detail.php?id=308"
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/252695724/",
+        "title": {
+          "zh": "Meetup · 二澳農作社導覽（2018-08-18）",
+          "en": "Meetup · Yi O Cooperative Farm tour (2018-08-18)"
+        }
       }
     ],
     "photo": {
@@ -160,6 +181,13 @@ export const fieldStories = [
           "en": "Hong Kong Resource Centre for Heritage · Seven Sisters Festival and Qiqiao"
         },
         "url": "https://cache.org.hk/blog/michitem26/"
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/226001302/",
+        "title": {
+          "zh": "Meetup · 坪洲廟宇導覽：仙姊廟（2015-11-14）",
+          "en": "Meetup · Peng Chau temple walk: Seven Sisters Temple (2015-11-14)"
+        }
       }
     ],
     "photo": {
@@ -217,7 +245,15 @@ export const fieldStories = [
     },
     "source": "https://fpf.ccidahk.gov.hk/tc/location/detail.php?id=230",
     "reviewedAt": "2026-11-18",
-    "relatedSources": [],
+    "relatedSources": [
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/237666874/",
+        "title": {
+          "zh": "Meetup · 清水灣湛山寺導覽（2017-05-07）",
+          "en": "Meetup · Cham Shan Monastery tour (2017-05-07)"
+        }
+      }
+    ],
     "photo": {
       "src": "new-territories/cham-shan.webp",
       "thumbnailSrc": "story-thumbnails/cham-shan.webp",
@@ -280,6 +316,13 @@ export const fieldStories = [
           "en": "Hong Kong Culture 18 Districts · Hall of the Three Religions and Yuanchen Hall"
         },
         "url": "https://had18.huluhk.org/article-detail.php?id=579"
+      },
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/238210473/",
+        "title": {
+          "zh": "Meetup · 三棟屋博物館及圓玄學院導覽（2017-07-01）",
+          "en": "Meetup · Sam Tung Uk Museum and Yuen Yuen Institute tour (2017-07-01)"
+        }
       }
     ],
     "photo": {
@@ -337,7 +380,15 @@ export const fieldStories = [
     },
     "source": "https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/1412_Appraisal_En.pdf",
     "reviewedAt": "2026-11-18",
-    "relatedSources": [],
+    "relatedSources": [
+      {
+        "url": "https://www.meetup.com/hong-kong-sacred-spaces/events/254170672/",
+        "title": {
+          "zh": "Meetup · 蓬瀛仙館及葉問墓導覽（2018-10-20）",
+          "en": "Meetup · Fung Ying Seen Koon and Ip Man’s gravesite tour (2018-10-20)"
+        }
+      }
+    ],
     "photo": {
       "src": "new-territories/fung-ying.webp",
       "thumbnailSrc": "story-thumbnails/fung-ying.webp",
