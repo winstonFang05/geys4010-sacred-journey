@@ -6,7 +6,6 @@ const album = [
   ['deep-bay-waterfront', '流浮山海旁泊有小船，后海灣對岸可見深圳的樓群。', 'Small boats at the Lau Fau Shan waterfront, with Shenzhen across Deep Bay.'],
   ['sha-kiu-east-bay-sign', '村口路牌指向沙橋村東灣。', 'A village sign points towards Sha Kiu Tsuen East Bay.'],
   ['sha-kiu-village-houses', '從村路望見植被和低層村屋。', 'Low-rise village houses and vegetation seen from the village path.'],
-  ['roadside-shrine', '村路旁的小型供奉空間。', 'A small place of worship beside a village path.'],
   ['wan-fau-road-sign', '深灣路一帶的雲浮仙觀指示牌。', 'A roadside sign for Wan Fau Sin Koon in the Deep Bay Road area.'],
   ['wan-fau-entrance', '沿路上行後所見的雲浮仙觀入口與台階。', 'The entrance and steps of Wan Fau Sin Koon at the end of the uphill approach.'],
   ['wan-fau-temple', '雲浮仙觀的殿宇入口與屋簷。', 'The entrance and tiled eaves of a hall at Wan Fau Sin Koon.'],
