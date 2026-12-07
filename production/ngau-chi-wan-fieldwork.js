@@ -50,6 +50,21 @@ const photographs = [
     "Handwritten price cards stand beside trays of chicken and roast pork."
   ],
   [
+    "ping-shek-lane",
+    "從坪石里路牌旁望過去，樹葉間露出三山國王廟的紅牆綠瓦。",
+    "Beyond the Ping Shek Lane sign, the temple’s red walls and green tiles appear through the trees."
+  ],
+  [
+    "temple-flag",
+    "灰天下，廟前的黃旗上寫着「風調雨順」。",
+    "Against the grey sky, a yellow temple flag carries a wish for favourable winds and timely rain."
+  ],
+  [
+    "temple-courtyard",
+    "三山國王廟門前亮着兩盞紅燈籠，香爐旁的紅桶倒映在積水裏。",
+    "Two red lanterns glow at the temple entrance, and a puddle reflects the red bucket beside the incense burner."
+  ],
+  [
     "choi-shek-lane",
     "「彩石里簡約公屋」七個字沿白色外牆從上往下排列。",
     "The name of Choi Shek Lane Light Public Housing runs down its white façade."
@@ -68,21 +83,6 @@ const photographs = [
     "sheltered-table",
     "亭外的地面還濕着，亭內已有幾個人圍着石桌。",
     "The ground outside is still wet as people gather around a stone table under the pavilion."
-  ],
-  [
-    "ping-shek-lane",
-    "從坪石里路牌旁望過去，樹葉間露出三山國王廟的紅牆綠瓦。",
-    "Beyond the Ping Shek Lane sign, the temple’s red walls and green tiles appear through the trees."
-  ],
-  [
-    "temple-flag",
-    "灰天下，廟前的黃旗上寫着「風調雨順」。",
-    "Against the grey sky, a yellow temple flag carries a wish for favourable winds and timely rain."
-  ],
-  [
-    "temple-courtyard",
-    "三山國王廟門前亮着兩盞紅燈籠，香爐旁的紅桶倒映在積水裏。",
-    "Two red lanterns glow at the temple entrance, and a puddle reflects the red bucket beside the incense burner."
   ]
 ];
 
@@ -98,7 +98,7 @@ album[0].previewSrc = 'ngau-chi-wan-fieldwork/village-gate-720.webp';
 const source = 'https://www.gohk.gov.hk/tc/spots/spot_detail.php?spot=Sam+Shan+Kwok+Wong+Temple%2C+Ngau+Chi+Wan';
 export const ngauChiWanFieldwork = {
   id: 'ngau-chi-wan-fieldwork', number: '34', category: 'village',
-  activity: { shortTitle: { zh: '雨後牛池灣', en: 'Ngau Chi Wan after rain' } },
+  activity: { date: '2026-12-07', shortTitle: { zh: '雨後牛池灣', en: 'Ngau Chi Wan after rain' } },
   searchTerms: ['牛池湾村','牛池湾街市','三山国王庙','彩石里','彩雲道','坪石里'],
   photo: album[0], album, source,
   location: {
@@ -107,12 +107,15 @@ export const ngauChiWanFieldwork = {
     label: { zh: '圖釘標示牛池灣村一帶。相冊另收錄周邊街市、住宅區及坪石里的廟宇。', en: 'The pin marks the village area. The album also covers the market, nearby housing and the temple by Ping Shek Lane.' },
   },
   relatedSources: [
+    { url: 'https://www.tlb.gov.hk/eng/publications/transport/gazette/SGMTS-EK-T01.pdf#page=1', title: {zh:'運輸及物流局 · 彩虹站與牛池灣街市位置圖',en:'Transport and Logistics Bureau · Choi Hung Station and market location plan'} },
+    { url: 'https://www.legco.gov.hk/yr2023/english/fc/pwsc/papers/p22-35e.pdf#page=20', title: {zh:'立法會工務文件 · 坪石里及彩雲道一帶位置圖',en:'Legislative Council · Location plan around Ping Shek Lane and Choi Wan Road'} },
+    { url: 'https://www.news.gov.hk/chi/2026/03/20260302/20260302_173302_365.html', title: {zh:'香港政府新聞網 · 彩石里舊校舍改建',en:'Hong Kong Government News · School conversion on Choi Shek Lane'} },
     { url: 'https://www.aab.gov.hk/filemanager/aab/common/202meeting/HIA_Report_NCWV.pdf', title: {zh:'古物諮詢委員會 · 牛池灣村文物影響評估',en:'Antiquities Advisory Board · Ngau Chi Wan Village heritage impact assessment'} },
   ],
   zh: {
-    title: '雨後牛池灣：從村口牌樓走到三山國王廟', area: '九龍 · 牛池灣及坪石里',
-    summary: '天色仍灰，肉檔的粉紅燈光已映上濕路。跟着這十七張現場照片，從「牛池灣鄉」牌樓走進街市，再到坪石里看廟前的一爐香。',
-    body: '我們用照片記下雨後的牛池灣。相冊從牌樓的兩面開始：向裏看，是買餸的人和店篷；回頭看，高架路正好穿過門框。再往街市，鏡頭跟着手推車和購物袋，從露天肉檔移到室內的報攤、鞋店招牌和燒味櫃。後半程轉向彩石里、有蓋行人通道及彩雲道一帶的休憩空間，最後收在坪石里旁的三山國王廟。街上和廟前都有積水，一處映着肉檔的燈，一處映着香爐旁的紅桶。',
+    title: '雨後牛池灣：從村口牌樓經三山國王廟到彩雲道', area: '九龍 · 牛池灣及坪石里',
+    summary: "2026 年 12 月 7 日，雨後的街市還是熱鬧。我們從彩虹站走入牛池灣村，經坪石里的廟宇，再沿彩石里和有蓋行人通道，走到彩雲道的石桌旁。",
+    body: "2026 年 12 月 7 日，我們按實地走拍路線卡從彩虹站 C1 出口出發，穿過「牛池灣鄉」牌樓。往村內走，肉檔的紅光映在濕地上。路線卡把龍池徑街口列為村內折返點；相冊這一段記下的是露天檔口和清水灣道 11 號牛池灣市政大廈的街市。從門外的報攤走到裏面的燒味櫃，鏡頭從整條街收進一張手寫價牌。（相片 1–10）\n\n從村口往坪石走，到「坪石里」路牌旁，先在欄杆和樹葉之間看見一角綠瓦。走近三山國王廟，黃旗上的「風調雨順」和門楣上的「三山國王」才逐一看清，廟前香爐旁還留着一片積水。（相片 11–13）\n\n我們把當天的路線再走長了一段。離開廟宇後，先到九龍灣彩石里的簡約公屋；這排白牆和窗戶屬於由前聖若瑟英文中學校舍改建的住宅。接着走進有蓋行人通道，沿途行人在淡綠色斜柱間迎面而過。最後到彩雲道 3 號的彩雲道休憩處，入口的方向牌指向屋邨和港鐵天橋。相冊以一張亭下圍桌的照片作結。（相片 14–17）",
     sourceLabel: '小組實地考察', citation: '民政事務總署 · 牛池灣三山國王廟',
     findings: [
       {"heading": "站在牌樓兩邊看牛池灣", "text": "站在石階下，牌樓框住的是低矮店篷和提着餸袋的人。穿過去回頭望，同一個門洞裏出現了高架路上的車，再往上是密密的住宅窗戶。只移動幾步，便能讀出村口的兩種尺度：腳下是可以慢慢行、逐檔看的街巷，頭頂是讓車輛快速通過的道路。"},
@@ -124,9 +127,9 @@ export const ngauChiWanFieldwork = {
     ],
   },
   en: {
-    title: 'Ngau Chi Wan after rain: from the village arch to the Temple of the Three Mountain Kings', area: 'Kowloon · Ngau Chi Wan and Ping Shek Lane',
-    summary: 'The sky is still grey, but pink butcher’s lights already colour the wet street. Seventeen field photographs lead from the village arch through the market to the incense burner by Ping Shek Lane.',
-    body: 'We photographed Ngau Chi Wan after the rain. The album opens with two views of the arch: awnings and shoppers on the way in, an elevated road framed by the same pillars on looking back. Trolleys and shopping bags lead the eye from open-air stalls to a newsstand, a shoe-shop sign and a roast-meat counter. The second half takes in Choi Shek Lane, a covered walkway and places to pause around Choi Wan Road. At the Sam Shan Kwok Wong Temple by Ping Shek Lane, rainwater returns to the frame. Where the market pavement caught the lights from a butcher’s stall, the temple courtyard reflects a red bucket beside the incense burner.',
+    title: 'Ngau Chi Wan after rain: from the village arch to Choi Wan Road via the temple', area: 'Kowloon · Ngau Chi Wan and Ping Shek Lane',
+    summary: "On 7 December 2026, the market was still busy after the rain. We walked from Choi Hung Station through Ngau Chi Wan Village to the temple by Ping Shek Lane, then continued past Choi Shek Lane and along a covered walkway to Choi Wan Road.",
+    body: "On 7 December 2026 we followed our fieldwork route card from Exit C1 of Choi Hung Station through the Ngau Chi Wan village arch. Red stall lights reflected on the wet ground. The card marked the Lung Chi Path junction as the village turnaround. Our photographs of this stretch follow the outdoor stalls and the market in the Ngau Chi Wan Municipal Services Building at 11 Clear Water Bay Road, from the newsstand outside to a handwritten price card at the roast-meat counter. (Photos 1–10)\n\nFrom the village entrance we headed towards Ping Shek. Beside the Ping Shek Lane sign, a strip of green roof appeared between railings and leaves. Closer to Sam Shan Kwok Wong Temple we could read the wish for favourable winds and timely rain on a flag, then the temple name above the door. Water still lay beside the incense burner. (Photos 11–13)\n\nWe extended the walk beyond the temple to the light public housing on Choi Shek Lane in Kowloon Bay, converted from the former St Joseph’s Anglo-Chinese School. We then followed a covered pedestrian walkway, passing people between its pale green braces. Our last stop was Choi Wan Road Sitting-out Area at 3 Choi Wan Road. The signs point towards the estate and the MTR footbridge. The album closes with people gathered around a table under shelter. (Photos 14–17)",
     sourceLabel: 'Team field visit', citation: 'Home Affairs Department · Sam Shan Kwok Wong Temple, Ngau Chi Wan',
     findings: [
       {"heading": "Two views through the village arch", "text": "From the foot of the steps, the arch frames low awnings and people carrying groceries. A few steps through it, the same opening frames a vehicle on the elevated road, with rows of apartment windows above. The two views put the scale of the village lane, where a shopper can stop at each stall, alongside the scale of the road overhead."},
