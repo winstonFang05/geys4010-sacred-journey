@@ -89,7 +89,7 @@ const photographs = [
 const album = photographs.map(([file, zh, en]) => ({
   src: `ngau-chi-wan-fieldwork/${file}.webp`,
   kind: 'site', caption: { zh, en }, alt: { zh, en },
-  credit: '攝影 / Photo: WZY · 尋聖之旅', license: '© WZY',
+  credit: '尋聖之旅 · Sacred Journey', license: '© GEYS4010 Group A09',
 }));
 album[0].previewSrc = 'ngau-chi-wan-fieldwork/village-gate-720.webp';
 
