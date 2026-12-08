@@ -188,13 +188,6 @@ export const panChungFieldwork = {
         "zh": "九廣鐵路公司 · 歷史：通車、電氣化與大埔墟站遷移",
         "en": "KCRC · History: opening, electrification and the relocation of Tai Po Market station"
       }
-    },
-    {
-      "url": "https://www.legco.gov.hk/yr10-11/chinese/counmtg/floor/cm0105-confirm-ec.pdf#page=83",
-      "title": {
-        "zh": "立法會 · 2011 年 1 月 5 日會議紀錄：東鐵沿線已完成的減音裝置（第 83 頁）",
-        "en": "Legislative Council · 5 January 2011: completed East Rail noise-reduction installations (p. 83)"
-      }
     }
   ],
   "zh": {
@@ -215,7 +208,7 @@ export const panChungFieldwork = {
       },
       {
         "heading": "鐵路來到村邊，改變了甚麼？",
-        "text": "石拱通道讓我們留意到，泮涌的村路與鐵路緊靠在一起。據九鐵公司歷史，九廣鐵路英段於 1910 年通車；後來為配合大埔等新市鎮發展，鐵路進行電氣化及雙軌化，新的大埔墟站於 1983 年 5 月 2 日取代舊站。我們這次由車站步行入村，也走在這段交通變遷留下的日常路線上。鐵路的影響還包括村邊的居住環境：2011 年立法會的書面答覆已列明，泮涌村設有 1.5 米、2.5 米及 4 米高的軌旁隔音屏。把通道的照片與這份記錄並讀，我們想到，村落與城市的連繫，既在列車帶來的往返之中，也在行人怎樣穿過路軌、居民怎樣與鐵路相鄰而居的細節裏。"
+        "text": "火車把大埔接向遠方，泮涌與白橋仔的家庭作坊，則撐起不少街坊近在眼前的生計。列車沿路軌向前，人們穿過石拱門，在村落與墟市之間往返。如今作坊的往事留在街坊記憶裏，拱門下的路，仍接着村中的日常。"
       },
       {
         "heading": "舊校舍與門面上的地方名字",
@@ -245,7 +238,7 @@ export const panChungFieldwork = {
       },
       {
         "heading": "What changed when the railway came to the village?",
-        "text": "The stone passage drew our attention to how closely the village lanes sit beside the railway. KCRC records that the British Section opened in 1910. Electrification and double-tracking later supported new-town growth, and a new Tai Po Market station replaced the old one on 2 May 1983. Our walk from the station followed an everyday route shaped by that transport history. Living beside the railway also brought environmental considerations: a 2011 written Legislative Council reply lists trackside noise barriers of 1.5, 2.5 and 4 metres at Pan Chung. Reading the passage photograph alongside this record, we see the village’s relationship with the city in both rail journeys and the smaller details of crossing the tracks and living alongside them."
+        "text": "Trains connected Tai Po to places far away, while small workshops around Pan Chung and Pak Kiu Tsai sustained livelihoods close to home. Trains followed the tracks; people passed through the stone arch between village and market. Today, memories of the workshops live on in residents’ stories, and the path beneath the arch still carries everyday village life."
       },
       {
         "heading": "A former school and place names on gateways",
