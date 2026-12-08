@@ -9,7 +9,7 @@ import {tsingShanActivity} from './tsing-shan-activity.js?v=20261129-activity';
 import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261204-album';
 
 import {ngauChiWanFieldwork} from './ngau-chi-wan-fieldwork.js';
-import {panChungFieldwork} from './pan-chung-fieldwork.js?v=20261208-railway-vignette';
+import {panChungFieldwork} from './pan-chung-fieldwork.js?v=20261208-railway-vignette-paragraph';
 
 const app = document.getElementById('app');
 const theme = 'trevonelle';
