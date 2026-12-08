@@ -9,12 +9,13 @@ import {tsingShanActivity} from './tsing-shan-activity.js?v=20261129-activity';
 import {lauFauShanFieldwork} from './lau-fau-shan-fieldwork.js?v=20261204-album';
 
 import {ngauChiWanFieldwork} from './ngau-chi-wan-fieldwork.js';
+import {panChungFieldwork} from './pan-chung-fieldwork.js?v=20261208';
 
 const app = document.getElementById('app');
 const theme = 'trevonelle';
 const sitePath = new URL('../', import.meta.url).pathname;
 const assetPath = new URL('./assets/', import.meta.url).pathname;
-const ourActivities = [tsingShanActivity, lauFauShanFieldwork, ngauChiWanFieldwork];
+const ourActivities = [tsingShanActivity, lauFauShanFieldwork, ngauChiWanFieldwork, panChungFieldwork];
 const stories = [...ourActivities, ...sampleStories, ...fieldStories, ...urbanStories];
 const categories = ['all','school','village','waterfront','faith','craft','infrastructure'];
 let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
