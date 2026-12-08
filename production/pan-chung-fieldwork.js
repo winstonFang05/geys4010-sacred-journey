@@ -181,13 +181,27 @@ export const panChungFieldwork = {
         "zh": "明報 · 街知巷聞：泮涌村，聽火車「程尋程尋」長大（網頁存檔）",
         "en": "Ming Pao · Growing up with the sound of trains in Pan Chung Village (archived page)"
       }
+    },
+    {
+      "url": "https://www.kcrc.com/tc/about-kcrc/history.html",
+      "title": {
+        "zh": "九廣鐵路公司 · 歷史：通車、電氣化與大埔墟站遷移",
+        "en": "KCRC · History: opening, electrification and the relocation of Tai Po Market station"
+      }
+    },
+    {
+      "url": "https://www.legco.gov.hk/yr10-11/chinese/counmtg/floor/cm0105-confirm-ec.pdf#page=83",
+      "title": {
+        "zh": "立法會 · 2011 年 1 月 5 日會議紀錄：東鐵沿線已完成的減音裝置（第 83 頁）",
+        "en": "Legislative Council · 5 January 2011: completed East Rail noise-reduction installations (p. 83)"
+      }
     }
   ],
   "zh": {
     "title": "大埔泮涌村",
     "area": "新界大埔 · 泮涌村",
     "summary": "從圍門走進村巷，經公所、石拱門與舊校舍，最後在龍口井旁停步。2026 年 12 月 8 日，我們用步行與照片，記下泮涌村的公共生活與地方痕跡。",
-    "body": "2026 年 12 月 8 日，我們從大埔墟站 A2 出口出發，步行約十分鐘，城市的步調便漸漸換成村巷的尺度。這次實地考察由泮涌村圍門走起，經公所、石拱門及告示板，再到昔日的泮涌公立學校、漢家華園，最後在龍口井旁停步。\n\n眼前的村巷，也可以對照街坊的舊日記憶。據 HKRCH 刊載的賴美莉口述，泮涌與白橋仔一帶曾有家庭式產業和小型工廠，後隨新市鎮發展而改變。這份記錄讓我們把當天拍下的街景，放進戰後大埔生活變遷的脈絡中閱讀。",
+    "body": "2026 年 12 月 8 日，我們從大埔墟站 A2 出口出發，步行約十分鐘，城市的步調便漸漸換成村巷的尺度。這次實地考察由泮涌村圍門走起，經公所、石拱門及告示板，再到昔日的泮涌公立學校、漢家華園，最後在龍口井旁停步。\n\n泮涌村是大埔的傳統村落，見證了戰後家庭工業的興衰，以及新市鎮發展帶來的生活與社區變遷。",
     "sourceLabel": "小組實地考察",
     "citation": "HKRCH · 白橋仔山寨廠童年紀事——泮涌村街坊賴美莉",
     "findings": [
@@ -198,6 +212,10 @@ export const panChungFieldwork = {
       {
         "heading": "通道與告示板，串起村中日常",
         "text": "石拱門框住往來行人，告示板則把村中的消息留在路旁，讓經過的人停下來看。我們把這些入口、通道與停留之處一一拍下，沿路讀一讀村落怎樣安排共同生活的空間。"
+      },
+      {
+        "heading": "鐵路來到村邊，改變了甚麼？",
+        "text": "石拱通道讓我們留意到，泮涌的村路與鐵路緊靠在一起。據九鐵公司歷史，九廣鐵路英段於 1910 年通車；後來為配合大埔等新市鎮發展，鐵路進行電氣化及雙軌化，新的大埔墟站於 1983 年 5 月 2 日取代舊站。我們這次由車站步行入村，也走在這段交通變遷留下的日常路線上。鐵路的影響還包括村邊的居住環境：2011 年立法會的書面答覆已列明，泮涌村設有 1.5 米、2.5 米及 4 米高的軌旁隔音屏。把通道的照片與這份記錄並讀，我們想到，村落與城市的連繫，既在列車帶來的往返之中，也在行人怎樣穿過路軌、居民怎樣與鐵路相鄰而居的細節裏。"
       },
       {
         "heading": "舊校舍與門面上的地方名字",
@@ -213,7 +231,7 @@ export const panChungFieldwork = {
     "title": "Pan Chung Village",
     "area": "New Territories · Tai Po · Pan Chung Village",
     "summary": "From the village gate, we followed lanes past the office, stone arch and former school to Lung Hau Well. On 8 December 2026, our walk and photographs recorded shared village spaces and traces of local life.",
-    "body": "On 8 December 2026, we set out from Exit A2 of Tai Po Market Station. About ten minutes on foot brought us from the pace of the town to the scale of village lanes. Our field visit began at the entrance gate of Pan Chung Village, continued past the village office, stone archway and noticeboard, then took in the former public school and Hon Ka Garden before ending at Lung Hau Well.\n\nThe lanes can also be read alongside residents’ memories. In the account published by HKRCH, Lai Mei-lee recalls household industries and small factories around Pan Chung and Pak Kiu Tsai, and changes accompanying new-town development. Her account provides a historical context for the streets we photographed that day.",
+    "body": "On 8 December 2026, we set out from Exit A2 of Tai Po Market Station. About ten minutes on foot brought us from the pace of the town to the scale of village lanes. Our field visit began at the entrance gate of Pan Chung Village, continued past the village office, stone archway and noticeboard, then took in the former public school and Hon Ka Garden before ending at Lung Hau Well.\n\nPan Chung is a traditional village in Tai Po that has witnessed the rise and decline of post-war household industries, as well as changes in everyday life and the community brought by new-town development.",
     "sourceLabel": "Group field visit",
     "citation": "HKRCH · Childhood memories of Pak Kiu Tsai’s small factories — Pan Chung resident Lai Mei-lee",
     "findings": [
@@ -224,6 +242,10 @@ export const panChungFieldwork = {
       {
         "heading": "Passages and notices in everyday village life",
         "text": "The stone arch framed passing pedestrians, while the noticeboard placed local news beside the route. We photographed these entrances, passages and places to pause as ways of reading shared village space."
+      },
+      {
+        "heading": "What changed when the railway came to the village?",
+        "text": "The stone passage drew our attention to how closely the village lanes sit beside the railway. KCRC records that the British Section opened in 1910. Electrification and double-tracking later supported new-town growth, and a new Tai Po Market station replaced the old one on 2 May 1983. Our walk from the station followed an everyday route shaped by that transport history. Living beside the railway also brought environmental considerations: a 2011 written Legislative Council reply lists trackside noise barriers of 1.5, 2.5 and 4 metres at Pan Chung. Reading the passage photograph alongside this record, we see the village’s relationship with the city in both rail journeys and the smaller details of crossing the tracks and living alongside them."
       },
       {
         "heading": "A former school and place names on gateways",
